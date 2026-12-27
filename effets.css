@@ -1,0 +1,43 @@
+/* Apparitions */
+@keyframes monte { from { opacity:0; transform:translateY(28px) } to { opacity:1; transform:none } }
+#view > *, .title, dialog[open] { animation: monte .5s ease both }
+.card { opacity:0; transform:translateY(40px); transition:opacity .6s, transform .35s }
+.card.vu { opacity:1; transform:none }
+.card img { transition:transform .5s, box-shadow .35s }
+.card:hover img { opacity:1; transform:scale(1.03); box-shadow:0 16px 34px #dcb87240 }
+
+/* Bannière */
+.banniere { position:relative; height:min(70vh,520px); border-radius:18px; overflow:hidden; margin-bottom:26px }
+.banniere img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:scale(1.12); transition:opacity 1s, transform 5s }
+.banniere img.actif { opacity:1; transform:scale(1) }
+.banniere div { position:absolute; inset:auto 0 0; padding:60px 20px 22px; background:linear-gradient(transparent,#000d); text-align:center }
+.banniere h2 { font-size:2.2rem; background:linear-gradient(90deg,#fff,#dcb872,#f3d9a4,#fff); background-size:300%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:brille 6s linear infinite }
+@keyframes brille { to { background-position:300% } }
+
+/* Boutons */
+.add, .choice, .swatch, .wa, .icon { transition:transform .2s, border-color .2s }
+.add, .wa { position:relative; overflow:hidden }
+.add:active, .choice:active, .swatch:active, .wa:active, .icon:active { transform:scale(.93) }
+.swatch:hover { transform:translateY(-5px) }
+.onde { position:absolute; width:20px; height:20px; border-radius:50%; background:#fff8; pointer-events:none; animation:onde .6s ease-out forwards }
+@keyframes onde { to { transform:scale(18); opacity:0 } }
+
+/* Panier, cœurs, confettis */
+.saute { animation:saute .5s }
+@keyframes saute { 40% { transform:scale(1.8) } }
+.vol { position:fixed; z-index:20; border-radius:12px; object-fit:cover; pointer-events:none }
+.particule { position:fixed; z-index:20; pointer-events:none; font-size:1.3rem }
+
+/* Barre de lecture, retour en haut, photo en grand */
+#barre { position:fixed; top:0; left:0; height:3px; width:100%; background:linear-gradient(90deg,#dcb872,#f3d9a4); transform-origin:left; transform:scaleX(0); z-index:10 }
+#haut { position:fixed; right:16px; bottom:80px; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--bg); font-size:1.4rem; z-index:8 }
+.big { cursor:zoom-in }
+#loupe-photo { width:100vw; height:100dvh; max-width:100vw; max-height:100dvh; border:0; border-radius:0; padding:0; background:#000; overflow:hidden }
+#loupe-photo img { width:100%; height:100%; object-fit:contain; transition:transform .3s; cursor:zoom-in }
+#loupe-photo img.zoom { transform:scale(2.4); cursor:zoom-out }
+#loupe-photo button { position:absolute; top:12px; right:12px; z-index:1; width:44px; height:44px; border-radius:50%; background:#fff; color:#000 }
+
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important }
+  .card { opacity:1; transform:none }
+}

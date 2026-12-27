@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAW'S Clothing — Wear the Difference</title>
+<link rel="icon" href="images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effets.css">
+</head>
+<body>
+<header>
+  <button class="icon" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <a class="logo" href="#accueil"><img src="logo.jpg" alt=""> FAW'S Clothing</a>
+  <button class="icon" id="loupe" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button>
+  <button class="icon" id="open" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="count">0</span></button>
+</header>
+<nav id="menu" hidden></nav>
+<input id="search" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article" hidden>
+<main>
+  <section id="home"><p class="slogan">Wear the Difference</p><h1 class="title">La collection</h1><div class="grid" id="grid"></div></section>
+  <section id="view" hidden></section>
+</main>
+<footer><img class="marque" src="logo.jpg" alt="Logo FAW'S Clothing"><br>Paiement : Mixx by Yas (T-Money), Flooz (Moov Money) ou espèces à la livraison<br>Tailles : S, M, L, XL, XXL<br>Commandes sur WhatsApp : +228 92 89 30 31</footer>
+<dialog id="cart" aria-label="Votre panier">
+  <div style="display:flex;justify-content:space-between"><h2>Votre panier</h2><button id="close" aria-label="Fermer">✕</button></div>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <input class="field" id="name" placeholder="Votre nom" aria-label="Votre nom">
+  <input class="field" id="place" placeholder="Votre quartier" aria-label="Votre quartier">
+  <label for="pay">Moyen de paiement</label>
+  <select class="field" id="pay"></select>
+  <button class="fav" id="vider">Vider le panier</button>
+  <a class="wa" id="wa" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+  <button class="share" id="share" hidden>Partager la commande avec les photos</button>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+<script src="effets.js"></script>
+</body>
+</html>
